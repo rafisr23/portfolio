@@ -85,17 +85,17 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Description */}
             <div>
-              <h4 className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-1.5 font-semibold">
+              <h4 className="text-xs text-indigo-500 dark:text-indigo-400 font-mono uppercase tracking-wider mb-1.5 font-semibold">
                 Description & Impact
               </h4>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-sm leading-relaxed">
                 {project.description}
               </p>
             </div>
 
             {/* Tech Stack */}
             <div>
-              <h4 className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2 font-semibold">
+              <h4 className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-wider mb-2 font-semibold">
                 Technologies & Tools
               </h4>
               <div className="flex flex-wrap gap-2">

@@ -78,53 +78,65 @@ export const curatedExperience = [
 // Curated top projects with overview & detailed description
 export const curatedProjects = [
   {
-    id: "higo-adtech",
-    title: "Programmatic Ad Delivery & Logging Engine",
+    id: "sircle",
+    title: "SirCle RVM Interactive Kiosk",
     client: "HIGO",
-    category: "Full Stack / Backend",
-    year: "2025",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
-    overview: "High-throughput programmatic advertising solution and real-time telemetry logging infrastructure integrated into enterprise captive portals.",
-    description: "Engineered scalable ad serving delivery scripts and high-concurrency API endpoints to deliver dynamic ad campaigns with minimal latency. Built real-time telemetry logging pipelines to monitor impressions, click tracking, and performance analytics across enterprise captive network gateways.",
-    tech: ["Node.js", "Express.js", "React", "PostgreSQL", "REST APIs"],
-    link: "https://higo.id"
-  },
-  {
-    id: "paramarta-simrs",
-    title: "Cardiovascular SIMRS & Paperless Queue",
-    client: "Paramarta Cardiovascular Hospital",
-    category: "Healthcare / Enterprise",
-    year: "2024 – 2025",
-    image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1200&auto=format&fit=crop",
-    overview: "Hospital information system (SIMRS) enhancement featuring a 100% paperless patient queue workflow and automated BPJS reimbursement export.",
-    description: "Maintained and enhanced clinical & administrative SIMRS operations across multiple hospital departments. Digitized the end-to-end patient queue system for faster service and paperless operations, and engineered an automated BPJS reimbursement data export module that reduced manual reporting time by over 70%.",
-    tech: ["Laravel", "PHP", "MySQL", "JavaScript", "BPJS Integration"],
-    link: "https://rsjantungparamarta.com"
-  },
-  {
-    id: "rvm-waste",
-    title: "Reverse Vending Machine (RVM) Smart Waste Platform",
-    client: "HIGO",
-    category: "Full Stack / IoT",
-    year: "2025",
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200&auto=format&fit=crop",
-    overview: "IoT-connected smart web application for automated Reverse Vending Machines, tracking recycling deposits and managing real-time reward redemptions.",
-    description: "Developed full-stack web applications connecting hardware recycling deposit machines to cloud dashboards. Enabled real-time machine capacity monitoring, waste data analytics, and seamless point calculation & reward redemptions for users.",
-    tech: ["React", "Node.js", "PostgreSQL", "Tailwind CSS", "IoT APIs"],
-    link: "https://higo.id"
-  },
-  {
-    id: "dicoding-capstone",
-    title: "Award-Winning Full-Stack Web Platform",
-    client: "Dicoding MSIB Capstone",
     category: "Full Stack",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
-    overview: "Award-winning full-stack web platform recognized as '#1 Best Project Capstone' in Dicoding Front-End & Back-End Cycle 5.",
-    description: "Recognized as the top capstone project among hundreds of participants for clean code practices, modular architecture, comprehensive RESTful API design, robust automated unit and integration tests, and responsive UI design.",
-    tech: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    year: "2026",
+    image: "/images/sircle.png",
+    overview: "Interactive web application powering the SirCle Reverse Vending Machine (RVM), enabling users to interact with the machine, learn about accepted recyclable packaging, and complete waste-to-reward transactions.",
+    description: "Developed a kiosk-based web application that serves as the primary user interface for RVM machines. The application provides information on accepted packaging, machine usage instructions, promotional content, and a seamless flow for submitting recyclable waste and claiming reward points. Integrated with backend APIs and databases to process transactions and synchronize user and recycling data.",
+    tech: ["Next.js", "SQLite", "MongoDB"],
+    link: "https://dev-sirsak.higo.id/"
+  },
+  {
+    id: "rvm-dashboard",
+    title: "RVM HIGO Monitoring & Analytics Dashboard",
+    client: "HIGO",
+    category: "Full Stack",
+    year: "2026",
+    image: "/images/rvm-dashboard.png",
+    overview: "Comprehensive monitoring and analytics dashboard for managing RVM transactions, user activity, machine interactions, waste detection performance, and recyclable packaging verification.",
+    description: "Developed a full-stack dashboard to monitor and analyze data generated across RVM machines. The platform provides detailed transaction logs, user activity records, packaging images, machine usage statistics, detection model accuracy, average user session duration, and packaging trends through interactive visualizations. Also implemented a verification workflow that allows operators to manually review and validate packaging when the detection model produces low-confidence or inaccurate results.",
+    tech: ["Next.js", "Express.js", "MongoDB"],
     link: null
-  }
+  },
+  {
+    id: "higospot-captive",
+    title: "HIGOspot Captive Portal",
+    client: "HIGO",
+    category: "Full Stack",
+    year: "2025 - 2026",
+    image: "/images/higospot-captive.png",
+    overview: "Web-based captive portal powering the HIGOspot Wi-Fi experience, handling user authentication, campaign and advertising content, and seamless internet access.",
+    description: "Enhanced and maintained the existing HIGOspot captive portal across its frontend and backend layers. Improved the user interface, application performance, authentication flow, and backend logic while resolving bugs and implementing new requirements. The portal manages the complete user journey from authentication and campaign or advertising content delivery to successful internet access, including support for internal content and advertising campaigns.",
+    tech: ["PHP", "Tailwind CSS", "MongoDB"],
+    link: null
+  },
+  {
+    id: "wifivoucher-captive",
+    title: "HIGOspot WiFi Voucher Redeem Portal",
+    client: "HIGO",
+    category: "Full Stack",
+    year: "2026",
+    image: "/images/wifivoucher-captive.png",
+    overview: "Voucher-based authentication portal for HIGOspot, enabling users to access Wi-Fi using unique voucher codes obtained through an external purchase flow.",
+    description: "Developed and enhanced a dedicated authentication experience for HIGOspot Wi-Fi voucher users. Redesigned the authentication interface and adapted the existing captive portal flow to support voucher-based access instead of email authentication. Integrated the voucher redemption process with the existing backend and database infrastructure to validate codes and provide users with seamless internet access.",
+    tech: ["PHP", "Tailwind CSS", "MongoDB"],
+    link: null
+  },
+  {
+    id: "programmatic",
+    title: "HIGO Programmatic Advertising System",
+    client: "HIGO",
+    category: "Full Stack",
+    year: "2025",
+    image: "/images/programmatic.png",
+    overview: "JavaScript-based advertising system that dynamically injects, serves, and tracks digital advertisements across websites while providing detailed user interaction and campaign performance data.",
+    description: "Developed a lightweight JavaScript advertising script capable of dynamically identifying available ad slots, selecting and displaying appropriate advertisements, and tracking user interactions throughout the ad lifecycle. Implemented detailed event logging for impressions, clicks, and ad closures, with data integrated into the backend for monitoring and analysis. Also managed the advertisement airing process to ensure campaigns were properly configured, scheduled, and delivered across supported websites.",
+    tech: ["Javascript", "PHP", "CSS", "MongoDB"],
+    link: null
+  },
 ];
 
 export const educationAndLeadership = {
