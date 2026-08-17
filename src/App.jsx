@@ -1,0 +1,56 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import CVModal from './components/CVModal';
+
+export default function App() {
+  const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved ? saved : 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const openCV = () => setIsCVModalOpen(true);
+  const closeCV = () => setIsCVModalOpen(false);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-app)] text-[var(--text-app)] selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+      <Navbar onOpenCV={openCV} theme={theme} onToggleTheme={toggleTheme} />
+      
+      <main>
+        <Hero onOpenCV={openCV} />
+        <About onOpenCV={openCV} />
+        <Skills />
+        <Projects />
+        <Experience onOpenCV={openCV} />
+        <Contact />
+      </main>
+
+      <Footer onOpenCV={openCV} />
+
+      <CVModal isOpen={isCVModalOpen} onClose={closeCV} />
+    </div>
+  );
+}
