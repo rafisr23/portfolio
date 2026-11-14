@@ -1,52 +1,37 @@
-# Abdur Rafi Syach Ridwan - Modern Portfolio Website
+# Abdur Rafi Syach Ridwan, Portfolio
 
-Website portfolio modern, interaktif, dan berestetika tinggi untuk **Abdur Rafi Syach Ridwan** (Full Stack Developer & Informatics Cum Laude Graduate dari Institut Teknologi Nasional Bandung, Djarum Beasiswa Plus Awardee).
+Website portofolio pribadi, dibuat dengan React 18, Vite, dan Tailwind CSS.
 
-Dibuat menggunakan **React 18**, **Vite**, **Tailwind CSS**, **Lucide Icons**, dan **Canvas Particles**.
-
----
-
-## ✨ Fitur Utama
-
-1. **Interactive Canvas Particle Network**: Efek partikel node background dinamis yang merespons pergerakan kursor mouse.
-2. **Modern Glassmorphic Dark UI**: Visual sleek bernuansa Dark Slate, Cyan Glow, dan Purple Accent.
-3. **Hero Section dengan Dynamic Typing**: Menampilkan title & spesialisasi, status ketersediaan kerja, dan terminal JSON profil interaktif.
-4. **About & Key Highlights**: Menampilkan metrik pencapaian (3+ Thn Pengalaman, IPK 3.86 Cum Laude, 15+ Proyek Produksi, 100+ Bug Terselesaikan) serta sorotan *Djarum Beasiswa Plus*.
-5. **Technical Skills Matrix**: Kategori Frontend, Backend & APIs, Databases & Cache, serta Tools & Hardware dengan indikator persentase level keahlian.
-6. **Work Experience Timeline**: Riwayat karier terstruktur di **HIGO**, **RS Jantung Paramarta (SIMRS)**, **UPT TIK Itenas**, **Elfo**, **Larva Creative**, dan Asisten Lab Komputer.
-7. **Featured Projects Showcase**: Filter kategori (*All*, *Full Stack*, *Healthcare & Enterprise*, *Frontend & UI*), modal detail mendalam untuk tiap proyek, serta tombol live site & GitHub.
-8. **Leadership & Education**: Riwayat kepengurusan sebagai Ketua Himpunan Mahasiswa Informatika Itenas (memimpin 100+ anggota), PPM Pangalengan, dan sertifikasi.
-9. **Interactive Contact & WhatsApp Connect**: Form kontak interaktif dengan perayaan confetti dan tombol integrasi chat WhatsApp instan.
-10. **CV Preview & Download Modal**: Terintegrasi langsung dengan file PDF CV resmi Anda.
-
----
-
-## 🚀 Cara Menjalankan Secara Lokal
-
-Pastikan Anda berada di direktori project `d:\Coding\portfolio`:
+## Menjalankan secara lokal
 
 ```bash
-# 1. Jalankan development server
-npm run dev
+npm install
+npm run dev      # development server
+npm run build    # build production ke folder dist/
+npm run preview  # menjalankan hasil build
 ```
 
-Buka browser dan akses URL lokal yang ditampilkan (biasanya [http://localhost:3000](http://localhost:3000) atau [http://localhost:5173](http://localhost:5173)).
+## Struktur konten
 
----
+Urutan section: About, Skills, Experience, Projects, Education, Contact.
 
-## 📦 Cara Build untuk Production
+Semua konten ada di `src/data/portfolioData.js`. Sumber kebenarannya adalah CV di `public/cv.pdf`. Kalau CV berubah, perbarui file data itu juga.
 
-```bash
-npm run build
-```
+- `curatedExperience`: pengalaman kerja. `summary` berisi deskripsi singkat yang dirangkum dari poin CV, bukan salinan penuh.
+- `skills`: kategori mengikuti CV. Logo tiap teknologi dipetakan di `src/components/TechIcon.jsx` (logo dari `simple-icons`, konsep dari `lucide-react`, monogram jika logonya tidak ada). Kalau menambah skill baru, tambahkan juga pemetaannya di file itu.
+- `curatedProjects`: proyek dan screenshot di `public/images/`. Proyek pertama tampil sebagai kartu unggulan yang lebar; sisanya grid 2 kolom. Beri `wide: true` untuk screenshot yang sangat lebar supaya bingkainya di modal detail ikut melebar.
+- `educationAndLeadership`: pendidikan, organisasi, dan publikasi riset.
 
-Hasil build yang siap di-deploy akan berada di dalam folder `dist/`.
+## Tema
 
----
+Default-nya light. Pilihan dark disimpan di `localStorage` dan diterapkan oleh script kecil di `index.html` sebelum halaman dirender, supaya tidak ada kedipan.
 
-## 🛠️ Cara Kustomisasi Data
+Token warna (light dan dark) ada di bagian atas `src/index.css`. Section bisa memakai pita warna lewat prop `tone` di `Section.jsx` (`paper`, `tint`, atau `deep`). Class `.tone-deep` dan `.tone-tint` memetakan ulang token, jadi komponen di dalamnya otomatis menyesuaikan.
 
-Seluruh konten (nama, bio, kontak, riwayat karier, daftar proyek, keahlian) tersimpan secara rapi dan terpusat di:
-👉 `src/data/portfolioData.js`
+## Animasi
 
-Anda dapat menambah atau mengubah data kapan saja dengan mengedit file tersebut!
+- Hero punya satu animasi masuk saat halaman dibuka (`.hero-line`, `.hero-fade`, `.hero-card`), plus parallax mengikuti pointer.
+- Elemen dengan atribut `data-reveal` muncul saat di-scroll (`useScrollReveal` di `App.jsx`). Varian: default (fade-up), `chip`, dan `wipe`.
+- GPA menghitung naik lewat `Figure.jsx`. Garis timeline Experience terisi mengikuti scroll.
+- Glassmorphism (`.glass` di `index.css`) dipakai sebagai aksen: navbar, kartu core stack di hero, tile Skills, panel Projects, dan kartu email Contact. Elemen `.glow` di belakangnya memberi warna untuk di-blur.
+- Semua animasi dimatikan kalau pengguna mengaktifkan `prefers-reduced-motion`.

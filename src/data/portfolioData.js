@@ -1,41 +1,39 @@
+// Source of truth: public/cv.pdf. Keep this file in sync when the CV changes.
+
 export const personalInfo = {
   name: "Abdur Rafi Syach Ridwan",
   shortName: "Rafi",
   title: "Full Stack Developer",
-  experienceYears: "2+",
-  tagline: "Building scalable web applications, robust backends, and high-performance digital products.",
-  location: "Bandung / Jakarta, Indonesia",
+  location: "Jakarta, Indonesia",
   email: "rafiridwan23@gmail.com",
   linkedin: "https://www.linkedin.com/in/rafisr/",
+  linkedinLabel: "linkedin.com/in/rafisr",
   instagram: "https://www.instagram.com/rafisr_",
+  instagramLabel: "@rafisr_",
   status: "Full Stack Developer at HIGO",
-  about: "I am a Full Stack Developer with over 2 years of professional experience building scalable backend architectures and modern web applications. Graduated from Institut Teknologi Nasional (Itenas) Bandung in 2024 with Cum Laude honors (GPA 3.86/4.00) and selected as a Djarum Beasiswa Plus Awardee. I specialize in developing resilient API services, high-throughput systems, and clean user interfaces using React, Next.js, Node.js, and Laravel.",
+  tagline: "I build the backends, payment flows, and interfaces behind Wi-Fi portals, recycling kiosks, and hospital systems.",
+  about: [
+    "I'm a Full Stack Developer with 2+ years of experience building web applications end to end, from database design and APIs to the interfaces people use every day. I like turning complex business processes into systems that are simple to use, reliable in production, and easy for the next developer to maintain."
+  ],
+  coreStack: ["Node.js", "TypeScript", "Express", "Laravel", "React", "Next.js", "PostgreSQL", "MongoDB", "Valkey"],
+  // `kind` picks the icon shown next to each highlight.
   highlights: [
-    "Over 2+ years of experience delivering production web platforms & systems",
-    "Bachelor of Informatics from Itenas Bandung (Graduated 2024 with Cum Laude, GPA 3.86/4.00)",
-    "Djarum Beasiswa Plus Awardee (Selected out of 10,000+ candidates across Indonesia)",
-    "The Best Project Capstone Awardee — Dicoding MSIB Batch 5",
-    "Former Chief Executive (Ketua Himpunan) Informatics Department Itenas"
-  ]
+    { kind: "work", text: "2+ years delivering production systems in ad-tech and healthcare" },
+    { kind: "degree", text: "Bachelor of Computer Science (Informatics) from Itenas Bandung, Cum Laude, GPA 3.86/4.00" },
+    { kind: "scholarship", text: "Djarum Beasiswa Plus Awardee (2022), national merit-based scholarship" },
+    { kind: "award", text: "The Best Project Capstone Awardee, Dicoding MSIB Batch 5" },
+    { kind: "leadership", text: "Chairperson of Himpunan Mahasiswa Informatika Itenas, named HMJ of the Year 2023" }
+  ],
+  contactNote: "I am always open to discussing new opportunities, full-stack engineering roles, or technical collaborations. Feel free to reach out via Email or LinkedIn."
 };
 
 export const skills = {
-  hardSkills: [
-    { name: "TypeScript", category: "Language" },
-    { name: "JavaScript", category: "Language" },
-    { name: "React", category: "Frontend" },
-    { name: "Next.js", category: "Frontend" },
-    { name: "Tailwind CSS", category: "Frontend" },
-    { name: "Node.js", category: "Backend" },
-    { name: "Express.js", category: "Backend" },
-    { name: "PHP", category: "Backend" },
-    { name: "Laravel", category: "Backend" },
-    { name: "PostgreSQL", category: "Database" },
-    { name: "MySQL", category: "Database" },
-    { name: "MongoDB", category: "Database" },
-    { name: "RESTful APIs", category: "Architecture" },
-    { name: "Docker", category: "DevOps" },
-    { name: "Git", category: "Tools" }
+  groups: [
+    { name: "Programming languages", items: ["JavaScript", "TypeScript", "PHP", "SQL"] },
+    { name: "Backend", items: ["Node.js", "Bun", "Express.js", "Elysia", "Laravel", "RESTful APIs", "Payment gateways (SNAP, QRIS, e-wallet, VA, credit card)"] },
+    { name: "Frontend", items: ["React.js", "Next.js", "Angular", "Tailwind CSS", "Bootstrap", "HTML", "CSS"] },
+    { name: "Databases & caching", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Valkey (Redis-compatible)"] },
+    { name: "DevOps, tools & practices", items: ["Linux", "Docker", "Nginx", "PM2", "Jenkins (CI/CD)", "Git", "Postman", "Agile/Scrum"] }
   ],
   softSkills: [
     "Leadership & Team Coordination",
@@ -44,41 +42,53 @@ export const skills = {
     "Effective Communication",
     "Problem Solving",
     "Cross-functional Collaboration"
-  ]
+  ],
+  spokenLanguages: ["Indonesian (Native)", "English (TOEFL ITP 540, 2025)"]
 };
 
-// Curated top experiences
+// `summary` is a short description condensed from the CV bullets. The full detail lives in the CV.
 export const curatedExperience = [
   {
-    role: "Full Stack Developer",
     company: "HIGO",
+    role: "Full Stack Developer",
     period: "Sep 2025 – Present",
     location: "Jakarta, Indonesia",
-    summary: "Developing programmatic advertising solutions, high-throughput ad delivery scripts, API services, captive portal campaigns, and Reverse Vending Machine (RVM) smart waste web platforms.",
-    skills: ["Node.js", "React", "Express.js", "PostgreSQL", "Tailwind CSS"]
+    summary: "I'm the PIC for the HIGOspot Wi-Fi captive portal, which serves 800K–1M+ sessions a month. I also integrated 3 payment gateways via SNAP API for a Wi-Fi voucher product handling 4,000–6,000 transactions a month, and built the recycling-machine kiosk and its dashboard on my own.",
+    skills: ["Node.js", "Express.js", "React", "Next.js", "PHP", "PostgreSQL", "MongoDB", "SQLite", "Tailwind CSS"]
   },
   {
-    role: "Full Stack Developer",
     company: "Paramarta Cardiovascular Hospital",
+    role: "Full Stack Developer",
     period: "Sep 2024 – Sep 2025",
     location: "Bandung, Indonesia",
-    summary: "Engineered SIMRS (Hospital Information Management System), transformed the patient queue into a 100% paperless workflow, and built automated BPJS reimbursement data export cutting manual report time by >70%.",
+    summary: "As the sole developer in a two-person IT team, I automated BPJS claim preparation for 150–250 claims a day, cutting turnaround from 2–3 days to next-day. I also brought pharmacy claim printing down to under 15 seconds per patient and built an online patient queue that cut typical waits to 10–20 minutes.",
     skills: ["Laravel", "PHP", "MySQL", "JavaScript", "SIMRS"]
   },
   {
+    company: "ICT Unit (UPT TIK), Itenas",
     role: "Full Stack Developer Intern",
-    company: "UPT TIK Itenas",
     period: "Dec 2022 – Aug 2024",
     location: "Bandung, Indonesia",
-    summary: "Developed tailored campus web systems and maintained academic platforms for institutional operations.",
+    summary: "I built a parcel-tracking web app for campus security that digitized intake for 30+ parcels a day and emailed 60+ lecturers and staff when their packages arrived.",
     skills: ["PHP", "Laravel", "MySQL", "JavaScript"]
+  },
+  {
+    company: "Freelance",
+    role: "Full Stack Developer",
+    period: "Jul 2022 – Jul 2024",
+    location: "Bandung, Indonesia",
+    summary: "I built a Laravel staff-activity and archiving platform for Puskesmas Sekeloa, used by 8+ staff, and landing pages with SEO improvements for 5+ client brands.",
+    skills: ["Laravel", "PHP"]
   }
 ];
 
-// Curated top projects with overview & detailed description
+// Curated top projects with overview & detailed description.
+// The first project is shown as the wide featured card. `wide: true` = the screenshot is a wide crop,
+// so the details modal gives it a wider frame.
 export const curatedProjects = [
   {
     id: "sircle",
+    wide: true,
     title: "SirCle RVM Interactive Kiosk",
     client: "HIGO",
     category: "Full Stack",
@@ -91,6 +101,7 @@ export const curatedProjects = [
   },
   {
     id: "rvm-dashboard",
+    wide: true,
     title: "RVM HIGO Monitoring & Analytics Dashboard",
     client: "HIGO",
     category: "Full Stack",
@@ -106,7 +117,7 @@ export const curatedProjects = [
     title: "HIGOspot Captive Portal",
     client: "HIGO",
     category: "Full Stack",
-    year: "2025 - 2026",
+    year: "2025 – 2026",
     image: "/images/higospot-captive.png",
     overview: "Web-based captive portal powering the HIGOspot Wi-Fi experience, handling user authentication, campaign and advertising content, and seamless internet access.",
     description: "Enhanced and maintained the existing HIGOspot captive portal across its frontend and backend layers. Improved the user interface, application performance, authentication flow, and backend logic while resolving bugs and implementing new requirements. The portal manages the complete user journey from authentication and campaign or advertising content delivery to successful internet access, including support for internal content and advertising campaigns.",
@@ -127,6 +138,7 @@ export const curatedProjects = [
   },
   {
     id: "programmatic",
+    wide: true,
     title: "HIGO Programmatic Advertising System",
     client: "HIGO",
     category: "Full Stack",
@@ -134,34 +146,40 @@ export const curatedProjects = [
     image: "/images/programmatic.png",
     overview: "JavaScript-based advertising system that dynamically injects, serves, and tracks digital advertisements across websites while providing detailed user interaction and campaign performance data.",
     description: "Developed a lightweight JavaScript advertising script capable of dynamically identifying available ad slots, selecting and displaying appropriate advertisements, and tracking user interactions throughout the ad lifecycle. Implemented detailed event logging for impressions, clicks, and ad closures, with data integrated into the backend for monitoring and analysis. Also managed the advertisement airing process to ensure campaigns were properly configured, scheduled, and delivered across supported websites.",
-    tech: ["Javascript", "PHP", "CSS", "MongoDB"],
+    tech: ["JavaScript", "PHP", "CSS", "MongoDB"],
     link: null
-  },
+  }
 ];
 
 export const educationAndLeadership = {
   education: {
-    institution: "Institut Teknologi Nasional (Itenas) Bandung",
-    degree: "Bachelor of Informatics (S.Kom)",
-    period: "2020 – 2024",
-    honor: "Graduated Cum Laude (GPA 3.86 / 4.00)"
-  },
-  scholarship: {
-    title: "Djarum Beasiswa Plus Awardee 2022",
-    issuer: "Djarum Foundation",
-    note: "Nationwide merit & leadership scholarship selected out of 10,000+ university applicants."
+    institution: "Institut Teknologi Nasional Bandung",
+    degree: "Bachelor of Computer Science (S.Kom.), Informatics",
+    period: "Sep 2020 – Aug 2024",
+    honor: "Cum Laude",
+    gpa: "3.86",
+    gpaScale: "4.00",
+    highlights: [
+      "Djarum Beasiswa Plus Awardee (2022), national merit-based scholarship.",
+      "Teaching Assistant (Oct 2022 – Jan 2024): taught 130+ students in programming fundamentals, image processing, and IoT labs."
+    ]
   },
   leadership: {
-    role: "Chief Executive (Ketua Himpunan)",
+    role: "Chairperson",
     org: "Himpunan Mahasiswa Informatika Itenas",
-    period: "2023 – 2024",
-    note: "Led 50+ committee staff members and 100+ active members in strategic department programs and campus initiatives."
+    period: "Aug 2023 – May 2024",
+    award: "HMJ of the Year 2023",
+    highlights: [
+      "Led the association to the \"HMJ of the Year\" award (2023), ranked best among 14 departmental student associations.",
+      "Restructured the organization into 3 departments and 12 divisions, leading 50 staff and 100+ members."
+    ]
   },
   research: {
     title: "Application of Self-Organizing Map and K-Means to Cluster Bandwidth Usage Patterns in Campus Environment",
     journal: "Jurnal Online Informatika (JOIN)",
     accreditation: "SINTA 1",
     volume: "Vol. 10 No. 1 (2025)",
+    year: "2025",
     url: "https://join.if.uinsgd.ac.id/index.php/join/article/view/1438",
     description: "Undergraduate thesis research optimizing campus network allocation through hybrid machine learning clustering (Self-Organizing Map & K-Means), successfully peer-reviewed and published in an accredited SINTA 1 national journal."
   }

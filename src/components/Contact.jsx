@@ -1,127 +1,72 @@
-import React, { useState } from 'react';
-import { Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
-import { Linkedin, Instagram } from './Icons';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { Instagram, Linkedin } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+    } catch {
+      // Clipboard unavailable (e.g. insecure context); the mailto link still works.
+    }
   };
 
   return (
-    <section id="contact" className="py-20 border-b border-[var(--border-subtle)] relative">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        
-        {/* Section Title */}
-        <div className="space-y-1 mb-10">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
-            Contact
+    <section id="contact" aria-labelledby="contact-title" className="tone-deep relative isolate scroll-mt-16 overflow-hidden">
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <span className="glow right-[2%] top-[18%] h-80 w-80 bg-accent opacity-30" />
+        <span className="glow right-[28%] top-[48%] h-64 w-64 bg-spark opacity-[0.16]" style={{ animationDelay: '-11s' }} />
+      </div>
+      <div className="page grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <div data-reveal>
+          <span className="block h-1 w-10 rounded-full bg-spark" aria-hidden="true" />
+          <h2 id="contact-title" className="mt-6 text-display font-semibold">
+            Get in touch
           </h2>
-          <p className="text-xl sm:text-2xl font-bold text-[var(--text-app)] tracking-tight">
-            Get in Touch
-          </p>
-          <p className="text-sm text-[var(--text-muted)] max-w-xl leading-relaxed">
-            I am always open to discussing new opportunities, full-stack engineering roles, or technical collaborations. Feel free to reach out via Email or LinkedIn.
-          </p>
+          <p className="mt-6 max-w-[48ch] text-lg text-muted">{personalInfo.contactNote}</p>
         </div>
 
-        {/* Minimal Direct Channels (Email, LinkedIn, Instagram) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl">
-          
-          {/* Email Card */}
-          <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 dark:text-indigo-400 group-hover:scale-105 transition-transform">
-                  <Mail className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">Email</span>
-              </div>
-              <p className="text-sm font-semibold text-[var(--text-app)] truncate">
-                {personalInfo.email}
-              </p>
-            </div>
+        <div data-reveal style={{ '--delay': '150ms' }}>
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="glass group block rounded-[1.25rem] p-6 transition-colors duration-300 hover:border-accent md:p-7"
+          >
+            <span className="text-sm text-muted">Email</span>
+            <span className="mt-2 flex items-center justify-between gap-4">
+              <span className="break-all text-xl font-medium sm:text-2xl">{personalInfo.email}</span>
+              <ArrowUpRight
+                className="h-6 w-6 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </span>
+          </a>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="btn-primary px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer group/btn"
-              >
-                <span>Send</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-              </a>
-
-              <button
-                onClick={handleCopyEmail}
-                className="btn-secondary px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer"
-                title="Copy email to clipboard"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
-                <span>{copied ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" onClick={copyEmail} className="btn btn-secondary">
+              {copied ? <Check className="h-4 w-4 text-accent" strokeWidth={2} /> : <Copy className="h-4 w-4" strokeWidth={1.75} />}
+              <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+            </button>
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <Linkedin className="h-4 w-4" />
+              LinkedIn
+            </a>
+            <a href={personalInfo.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <Instagram className="h-4 w-4" />
+              Instagram
+            </a>
           </div>
-
-          {/* LinkedIn Card */}
-          <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-500 dark:text-sky-400 group-hover:scale-105 transition-transform">
-                  <Linkedin className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">LinkedIn</span>
-              </div>
-              <p className="text-sm font-semibold text-[var(--text-app)]">
-                Abdur Rafi Syach Ridwan
-              </p>
-            </div>
-
-            <div className="pt-2 border-t border-[var(--border-subtle)]">
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 w-fit cursor-pointer group/btn"
-              >
-                <span>Connect</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-              </a>
-            </div>
-          </div>
-
-          {/* Instagram Card */}
-          <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 dark:text-rose-400 group-hover:scale-105 transition-transform">
-                  <Instagram className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">Instagram</span>
-              </div>
-              <p className="text-sm font-semibold text-[var(--text-app)]">
-                @rafisr_
-              </p>
-            </div>
-
-            <div className="pt-2 border-t border-[var(--border-subtle)]">
-              <a
-                href={personalInfo.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 w-fit cursor-pointer group/btn"
-              >
-                <span>Follow</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-              </a>
-            </div>
-          </div>
-
         </div>
-
       </div>
     </section>
   );

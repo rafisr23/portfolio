@@ -1,69 +1,30 @@
-import React from 'react';
-import { X, Download, ExternalLink, FileText } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { Download, X } from 'lucide-react';
+import Modal from './Modal';
 
-export default function CVModal({ isOpen, onClose }) {
-  if (!isOpen) return null;
+const CV_URL = '/cv.pdf';
 
-  const cvPdfUrl = "/cv.pdf";
-
+export default function CVModal({ onClose }) {
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm animate-fadeIn"
-      onClick={onClose}
-    >
-      <div 
-        className="relative w-full max-w-4xl h-[90vh] bg-[var(--modal-bg)] border border-[var(--border-subtle)] rounded-2xl flex flex-col overflow-hidden shadow-2xl text-[var(--text-app)]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="px-5 py-3.5 bg-[var(--nav-bg)] border-b border-[var(--border-subtle)] flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <FileText className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-            <span className="text-xs font-semibold text-[var(--text-app)]">
-              {personalInfo.name} — Curriculum Vitae (PDF)
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <a
-              href={cvPdfUrl}
-              download="Abdur_Rafi_CV.pdf"
-              className="btn-primary px-3 py-1.5 rounded-md text-xs flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download PDF</span>
-            </a>
-
-            <a
-              href={cvPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary p-1.5 rounded-md text-xs transition-colors"
-              title="Open in new tab"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-
-            <button
-              onClick={onClose}
-              className="btn-secondary p-1.5 rounded-md text-xs transition-colors ml-1"
-              aria-label="Close"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* PDF viewer iframe */}
-        <div className="flex-1 bg-zinc-950 p-1">
-          <iframe
-            src={`${cvPdfUrl}#toolbar=1&navpanes=0`}
-            title="Curriculum Vitae Preview"
-            className="w-full h-full rounded-b-xl border-0"
-          />
+    <Modal onClose={onClose} labelledBy="cv-title" className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-6">
+        <h2 id="cv-title" className="font-semibold">
+          Curriculum vitae
+        </h2>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="link hidden text-sm sm:inline">
+            Open in new tab
+          </a>
+          <a href={CV_URL} download="Abdur_Rafi_Syach_Ridwan_CV.pdf" className="btn btn-primary py-2">
+            <Download className="h-4 w-4" strokeWidth={1.75} />
+            Download PDF
+          </a>
+          <button type="button" onClick={onClose} className="icon-btn -mr-2" aria-label="Close CV" data-autofocus>
+            <X className="h-5 w-5" strokeWidth={1.75} />
+          </button>
         </div>
       </div>
-    </div>
+
+      <iframe src={`${CV_URL}#toolbar=1&navpanes=0`} title="CV preview (PDF)" className="w-full flex-1 border-0 bg-tint" />
+    </Modal>
   );
 }

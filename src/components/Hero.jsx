@@ -1,111 +1,125 @@
-import React from 'react';
-import { 
-  FileText, 
-  Mail, 
-  MapPin, 
-  Code2, 
-  Briefcase 
-} from 'lucide-react';
-import { Linkedin, Instagram } from './Icons';
+import { useRef } from 'react';
+import { FileText, Mail, MapPin } from 'lucide-react';
+import { Instagram, Linkedin } from './Icons';
+import TechIcon from './TechIcon';
+import { prefersReducedMotion } from './ui';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Hero({ onOpenCV }) {
+const STACK_PREVIEW = 6;
+
+// Real project screenshots, layered over a petrol block. `depth` sets how far each moves with the pointer.
+const SHOTS = [
+  { src: '/images/rvm-dashboard.png', position: 'left-[8%] top-[3%] w-[90%]', rot: '-2deg', depth: 8, delay: 650 },
+  { src: '/images/sircle.png', position: 'left-0 top-[40%] w-[70%]', rot: '1.5deg', depth: 16, delay: 800 },
+  { src: '/images/higospot-captive.png', position: 'right-[2%] bottom-0 w-[38%]', rot: '3deg', depth: 26, delay: 950 },
+];
+
+function HeroVisual() {
+  const ref = useRef(null);
+
+  const onPointerMove = (event) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    const rect = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', (((event.clientX - rect.left) / rect.width) - 0.5) * 2);
+    ref.current.style.setProperty('--my', (((event.clientY - rect.top) / rect.height) - 0.5) * 2);
+  };
+
+  const onPointerLeave = () => {
+    ref.current.style.setProperty('--mx', 0);
+    ref.current.style.setProperty('--my', 0);
+  };
+
   return (
-    <section id="top" className="relative pt-36 pb-20 border-b border-[var(--border-subtle)] overflow-hidden">
-      
-      {/* Subtle Ambient Light Cone */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[550px] h-[300px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+    <div
+      ref={ref}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      className="relative mx-auto aspect-[5/4] w-full max-w-xl"
+      aria-hidden="true"
+    >
+      <div className="hero-fade dots absolute inset-[10%_3%_8%_12%] rounded-[2rem] bg-deep" style={{ '--delay': '450ms' }} />
+      {SHOTS.map((shot) => (
+        <div key={shot.src} className={`hero-card absolute ${shot.position}`} style={{ '--rot': shot.rot, '--delay': `${shot.delay}ms` }}>
+          <div className="parallax" style={{ '--depth': shot.depth }}>
+            <img src={shot.src} alt="" className="shadow-float w-full rounded-xl border border-rule bg-surface" />
+          </div>
+        </div>
+      ))}
 
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        
-        {/* Bio & Intro */}
-        <div className="max-w-4xl space-y-6">
-          
-          {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] text-xs font-mono shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      {/* Glass card floating over the screenshots */}
+      <div className="hero-card absolute bottom-[3%] left-0 z-10 sm:left-[-5%]" style={{ '--delay': '1150ms' }}>
+        <div className="parallax" style={{ '--depth': 34 }}>
+          <div className="glass glass-strong rounded-2xl px-4 py-3.5">
+            <p className="text-xs font-medium text-muted">Core stack</p>
+            <div className="mt-2.5 flex items-center gap-2">
+              {personalInfo.coreStack.slice(0, STACK_PREVIEW).map((tech) => (
+                <span key={tech} className="tile-icon grid h-8 w-8 place-items-center rounded-lg text-ink" title={tech}>
+                  <TechIcon name={tech} className="h-4 w-4" />
+                </span>
+              ))}
+              <span className="pl-1 text-xs font-medium text-muted">+{personalInfo.coreStack.length - STACK_PREVIEW}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero({ onOpenCV }) {
+  const [first, second, ...rest] = personalInfo.name.split(' ');
+  const lines = [`${first} ${second}`, rest.join(' ')];
+
+  return (
+    <section id="top" className="overflow-hidden">
+      <div className="page grid items-center gap-14 pb-20 pt-12 md:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28 lg:pt-20">
+        <div>
+          <p className="hero-fade flex flex-wrap items-center gap-x-4 gap-y-2 text-sm" style={{ '--delay': '0ms' }}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-medium">
+              <span className="h-2 w-2 rounded-full bg-spark" aria-hidden="true" />
+              {personalInfo.status}
             </span>
-            <span className="font-medium text-[var(--text-app)]">{personalInfo.status}</span>
-          </div>
-
-          {/* Headline */}
-          <div className="space-y-2.5">
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--text-app)] leading-tight">
-              {personalInfo.name}
-            </h1>
-            <p className="text-lg sm:text-2xl font-normal text-[var(--text-muted)]">
-              <span className="text-gradient-accent font-semibold">Full Stack Developer</span> with 2+ years of experience building high-throughput systems and modern web apps.
-            </p>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
-            Specialized in crafting performant backend architectures and interactive web apps using <span className="text-[var(--text-app)] font-medium border-b border-indigo-400/40 pb-0.5">React</span>, <span className="text-[var(--text-app)] font-medium border-b border-sky-400/40 pb-0.5">Next.js</span>, <span className="text-[var(--text-app)] font-medium border-b border-indigo-400/40 pb-0.5">Express.js</span>, <span className="text-[var(--text-app)] font-medium border-b border-rose-400/40 pb-0.5">Laravel</span>, and <span className="text-[var(--text-app)] font-medium border-b border-emerald-400/40 pb-0.5">PostgreSQL</span>. Experienced in programmatic ad engines, enterprise hospital systems, and scalable APIs.
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <MapPin className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              {personalInfo.location}
+            </span>
           </p>
 
-          {/* Focus Pills with subtle color accents */}
-          <div className="flex flex-wrap gap-2.5 pt-1 text-xs text-[var(--text-app)]">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] hover:border-indigo-500/40 transition-colors">
-              <Briefcase className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
-              <span>2+ Years Experience</span>
-            </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] hover:border-sky-500/40 transition-colors">
-              <Code2 className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
-              <span>React, Next.js, Express.js & Laravel</span>
-            </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] hover:border-emerald-500/40 transition-colors">
-              <MapPin className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
-              <span>{personalInfo.location}</span>
-            </div>
-          </div>
+          <h1 className="mt-7 text-display font-semibold">
+            {lines.map((line, index) => (
+              <span key={line} className="hero-line whitespace-nowrap">
+                <span style={{ '--delay': `${120 + index * 110}ms` }}>{line}</span>
+              </span>
+            ))}
+          </h1>
 
-          {/* Action CTAs */}
-          <div className="pt-3 flex flex-wrap items-center gap-3">
-            <button
-              onClick={onOpenCV}
-              className="btn-primary px-4 py-2.5 rounded-lg text-xs flex items-center gap-2 cursor-pointer group"
-            >
-              <FileText className="w-4 h-4 group-hover:scale-105 transition-transform" />
-              <span>View Full CV</span>
+          <p className="hero-fade mt-7 max-w-[44ch] text-lg text-muted sm:text-xl" style={{ '--delay': '420ms' }}>
+            {personalInfo.tagline}
+          </p>
+
+          <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ '--delay': '540ms' }}>
+            <button type="button" onClick={onOpenCV} className="btn btn-primary">
+              <FileText className="h-4 w-4" strokeWidth={1.75} />
+              View CV
             </button>
-
-            <a
-              href="#contact"
-              className="btn-secondary px-4 py-2.5 rounded-lg text-xs flex items-center gap-2 cursor-pointer group"
-            >
-              <Mail className="w-4 h-4 text-[var(--text-muted)] group-hover:text-indigo-400 transition-colors" />
-              <span>Get in Touch</span>
+            <a href="#contact" className="btn btn-secondary">
+              Get in touch
             </a>
-
-            {/* Direct Social Links */}
-            <div className="flex items-center gap-2 pl-2 border-l border-[var(--border-subtle)] ml-1">
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-[var(--card-bg)] transition-all"
-                title="LinkedIn Profile"
-              >
-                <Linkedin className="w-4 h-4" />
+            <div className="ml-1 flex items-center">
+              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="LinkedIn">
+                <Linkedin className="h-[18px] w-[18px]" />
               </a>
-              <a
-                href={personalInfo.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram Profile"
-                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-rose-500 dark:hover:text-rose-400 hover:bg-[var(--card-bg)] transition-all"
-                title="Instagram Profile"
-              >
-                <Instagram className="w-4 h-4" />
+              <a href={personalInfo.instagram} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="Instagram">
+                <Instagram className="h-[18px] w-[18px]" />
+              </a>
+              <a href={`mailto:${personalInfo.email}`} className="icon-btn" aria-label="Email">
+                <Mail className="h-[18px] w-[18px]" strokeWidth={1.75} />
               </a>
             </div>
           </div>
-
         </div>
 
+        <HeroVisual />
       </div>
     </section>
   );

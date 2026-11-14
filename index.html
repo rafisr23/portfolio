@@ -1,24 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0f1d" />
-    <meta name="description" content="Abdur Rafi Syach Ridwan - Full Stack Developer & Software Engineer. Cum Laude Informatics Graduate & Djarum Beasiswa Plus Awardee. Specialized in robust backend systems, modern web apps, and cloud scalability." />
-    <meta name="keywords" content="Abdur Rafi Syach Ridwan, Full Stack Developer, Software Engineer, React, Node.js, Express.js, Laravel, Bandung, Jakarta, Web Developer" />
+    <meta name="theme-color" content="#F4F6F5" />
+    <meta name="description" content="Abdur Rafi Syach Ridwan, Full Stack Developer in Jakarta with 2+ years in ad-tech and healthcare. Node.js, TypeScript, Express, Laravel, React, Next.js, PostgreSQL, MongoDB." />
+    <meta name="keywords" content="Abdur Rafi Syach Ridwan, Full Stack Developer, Backend Developer, Node.js, TypeScript, Express.js, Laravel, React, Next.js, Jakarta" />
     <meta property="og:title" content="Abdur Rafi Syach Ridwan | Full Stack Developer" />
-    <meta property="og:description" content="Explore projects, skills, and experience of Abdur Rafi Syach Ridwan - Full Stack Developer & Informatics Graduate with Cum Laude Honors." />
+    <meta property="og:description" content="Full Stack Developer with 2+ years in ad-tech and healthcare: payment gateway integrations, offline-first sync for recycling machines, and hospital claim automation." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2306b6d4'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='48' fill='%230a0f1d'>R</text></svg>" />
-    
-    <!-- Google Fonts -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E6B73'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='52' fill='%23F5F6F4'>R</text></svg>" />
+
+    <!-- Apply a saved dark theme before first paint. Light is the default. -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0E1517');
+        }
+      } catch (e) {}
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <title>Abdur Rafi Syach Ridwan | Full Stack Developer</title>
   </head>
-  <body class="bg-[#0a0f1d] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 font-sans antialiased overflow-x-hidden">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
