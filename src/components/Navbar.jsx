@@ -17,24 +17,25 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Education', href: '#education' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? 'bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)] py-3.5 shadow-sm'
-          : 'bg-transparent py-5'
-      }`}
+        isScrolled || mobileMenuOpen
+          ? 'nav-glass border-b border-[var(--nav-border)]'
+          : 'bg-transparent'
+      } ${isScrolled ? 'py-3.5' : 'py-5'}`}
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
         
         {/* Brand */}
         <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight hover:opacity-80 transition-opacity">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+          <span className="w-2 h-2 rounded-full bg-brand-sage inline-block"></span>
           <span className="text-sm font-medium text-[var(--text-app)]">{personalInfo.name}</span>
         </a>
 
@@ -44,7 +45,7 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-app)] transition-colors"
+              className="relative text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-app)] transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:bg-accent after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 motion-reduce:after:transition-none"
             >
               {link.name}
             </a>
@@ -61,9 +62,9 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-brand-cream" />
             ) : (
-              <Moon className="w-4 h-4 text-indigo-600" />
+              <Moon className="w-4 h-4 text-brand-navy" />
             )}
           </button>
 
@@ -91,9 +92,9 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-brand-cream" />
             ) : (
-              <Moon className="w-4 h-4 text-indigo-600" />
+              <Moon className="w-4 h-4 text-brand-navy" />
             )}
           </button>
 
@@ -118,7 +119,7 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[var(--bg-app)] border-b border-[var(--border-subtle)] px-6 py-5 space-y-3">
+        <div className="md:hidden bg-[var(--nav-bg)] border-t border-[var(--border-subtle)] mt-3 px-6 py-5 space-y-3">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <a

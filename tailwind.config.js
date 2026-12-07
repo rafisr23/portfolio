@@ -7,6 +7,15 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        brand: {
+          navy: '#123458',
+          teal: '#4E8D9C',
+          sage: '#85C79A',
+          cream: '#EDF7BD',
+        },
+      },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],

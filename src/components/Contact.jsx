@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { Linkedin, Instagram } from './Icons';
 import { personalInfo } from '../data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -14,29 +15,29 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 border-b border-[var(--border-subtle)] relative">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Section Title */}
-        <div className="space-y-1 mb-10">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
+        <Reveal className="space-y-1 mb-10">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-accent font-semibold">
             Contact
           </h2>
-          <p className="text-xl sm:text-2xl font-bold text-[var(--text-app)] tracking-tight">
+          <p className="text-2xl sm:text-3xl font-bold text-[var(--text-app)] tracking-tight">
             Get in Touch
           </p>
           <p className="text-sm text-[var(--text-muted)] max-w-xl leading-relaxed">
             I am always open to discussing new opportunities, full-stack engineering roles, or technical collaborations. Feel free to reach out via Email or LinkedIn.
           </p>
-        </div>
+        </Reveal>
 
         {/* Minimal Direct Channels (Email, LinkedIn, Instagram) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl">
+        <Reveal stagger className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           
           {/* Email Card */}
           <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 dark:text-indigo-400 group-hover:scale-105 transition-transform">
+                <div className="w-7 h-7 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
                   <Mail className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">Email</span>
@@ -60,7 +61,7 @@ export default function Contact() {
                 className="btn-secondary px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer"
                 title="Copy email to clipboard"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-accent" /> : <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
@@ -70,7 +71,7 @@ export default function Contact() {
           <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-500 dark:text-sky-400 group-hover:scale-105 transition-transform">
+                <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-600 dark:text-sky-400 group-hover:scale-105 transition-transform">
                   <Linkedin className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">LinkedIn</span>
@@ -97,7 +98,7 @@ export default function Contact() {
           <div className="minimal-card p-5 rounded-xl flex flex-col justify-between space-y-4 group">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-[var(--text-app)]">
-                <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 dark:text-rose-400 group-hover:scale-105 transition-transform">
+                <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-600 dark:text-rose-400 group-hover:scale-105 transition-transform">
                   <Instagram className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">Instagram</span>
@@ -120,7 +121,7 @@ export default function Contact() {
             </div>
           </div>
 
-        </div>
+        </Reveal>
 
       </div>
     </section>

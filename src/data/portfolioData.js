@@ -9,41 +9,31 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/rafisr/",
   instagram: "https://www.instagram.com/rafisr_",
   status: "Full Stack Developer at HIGO",
-  about: "I am a Full Stack Developer with over 2 years of professional experience building scalable backend architectures and modern web applications. Graduated from Institut Teknologi Nasional (Itenas) Bandung in 2024 with Cum Laude honors (GPA 3.86/4.00) and selected as a Djarum Beasiswa Plus Awardee. I specialize in developing resilient API services, high-throughput systems, and clean user interfaces using React, Next.js, Node.js, and Laravel.",
-  highlights: [
-    "Over 2+ years of experience delivering production web platforms & systems",
-    "Bachelor of Informatics from Itenas Bandung (Graduated 2024 with Cum Laude, GPA 3.86/4.00)",
-    "Djarum Beasiswa Plus Awardee (Selected out of 10,000+ candidates across Indonesia)",
-    "The Best Project Capstone Awardee — Dicoding MSIB Batch 5",
-    "Former Chief Executive (Ketua Himpunan) Informatics Department Itenas"
-  ]
+  about: "I am a Full Stack Developer with over 2 years of professional experience building scalable backend architectures and modern web applications. Graduated from Institut Teknologi Nasional (Itenas) Bandung in 2024 with Cum Laude honors (GPA 3.86/4.00) and selected as a Djarum Beasiswa Plus Awardee. I specialize in developing resilient API services, high-throughput systems, and clean user interfaces using React, Next.js, Node.js, and Laravel."
 };
 
 export const skills = {
   hardSkills: [
-    { name: "TypeScript", category: "Language" },
-    { name: "JavaScript", category: "Language" },
-    { name: "React", category: "Frontend" },
-    { name: "Next.js", category: "Frontend" },
-    { name: "Tailwind CSS", category: "Frontend" },
-    { name: "Node.js", category: "Backend" },
-    { name: "Express.js", category: "Backend" },
-    { name: "PHP", category: "Backend" },
-    { name: "Laravel", category: "Backend" },
-    { name: "PostgreSQL", category: "Database" },
-    { name: "MySQL", category: "Database" },
-    { name: "MongoDB", category: "Database" },
-    { name: "RESTful APIs", category: "Architecture" },
-    { name: "Docker", category: "DevOps" },
-    { name: "Git", category: "Tools" }
-  ],
-  softSkills: [
-    "Leadership & Team Coordination",
-    "Analytical & Critical Thinking",
-    "Fast Adaptability & Growth Mindset",
-    "Effective Communication",
-    "Problem Solving",
-    "Cross-functional Collaboration"
+    {
+      category: "Languages",
+      items: ["JavaScript", "TypeScript", "PHP", "SQL"]
+    },
+    {
+      category: "Backend",
+      items: ["Node.js", "Bun", "Express.js", "Elysia", "Laravel", "RESTful APIs", "Payment Gateways"]
+    },
+    {
+      category: "Frontend",
+      items: ["React.js", "Next.js", "Angular", "Tailwind CSS", "Bootstrap", "HTML", "CSS"]
+    },
+    {
+      category: "Database",
+      items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Valkey"]
+    },
+    {
+      category: "DevOps & Tools",
+      items: ["Linux", "Docker", "Nginx", "PM2", "Jenkins (CI/CD)", "Git", "Postman", "Agile/Scrum"]
+    }
   ]
 };
 
@@ -54,7 +44,7 @@ export const curatedExperience = [
     company: "HIGO",
     period: "Sep 2025 – Present",
     location: "Jakarta, Indonesia",
-    summary: "Developing programmatic advertising solutions, high-throughput ad delivery scripts, API services, captive portal campaigns, and Reverse Vending Machine (RVM) smart waste web platforms.",
+    summary: "PIC for the Wi-Fi captive portal (800K–1M+ monthly sessions). Single-handedly integrated Xendit, Pivot, and PVS (SNAP API) payment gateways for 4,000–6,000 transactions/month, and built an offline-first kiosk app and admin dashboard for Reverse Vending Machines.",
     skills: ["Node.js", "React", "Express.js", "PostgreSQL", "Tailwind CSS"]
   },
   {
@@ -62,7 +52,7 @@ export const curatedExperience = [
     company: "Paramarta Cardiovascular Hospital",
     period: "Sep 2024 – Sep 2025",
     location: "Bandung, Indonesia",
-    summary: "Engineered SIMRS (Hospital Information Management System), transformed the patient queue into a 100% paperless workflow, and built automated BPJS reimbursement data export cutting manual report time by >70%.",
+    summary: "Sole developer in a 2-person IT team. Automated BPJS claim preparation for 150–250 claims/day (2–3 days down to same or next day), cut pharmacy claim printing from 5–7 minutes to under 15 seconds, and built a patient queue with online booking for 200–300 patients/day.",
     skills: ["Laravel", "PHP", "MySQL", "JavaScript", "SIMRS"]
   },
   {
@@ -70,7 +60,7 @@ export const curatedExperience = [
     company: "UPT TIK Itenas",
     period: "Dec 2022 – Aug 2024",
     location: "Bandung, Indonesia",
-    summary: "Developed tailored campus web systems and maintained academic platforms for institutional operations.",
+    summary: "Independently built an incoming-parcel tracking web app for campus security, digitizing intake for 30+ parcels per day, with automated arrival emails and pickup tracking for 60+ lecturers and staff.",
     skills: ["PHP", "Laravel", "MySQL", "JavaScript"]
   }
 ];
@@ -162,7 +152,10 @@ export const educationAndLeadership = {
     journal: "Jurnal Online Informatika (JOIN)",
     accreditation: "SINTA 1",
     volume: "Vol. 10 No. 1 (2025)",
-    url: "https://join.if.uinsgd.ac.id/index.php/join/article/view/1438",
-    description: "Undergraduate thesis research optimizing campus network allocation through hybrid machine learning clustering (Self-Organizing Map & K-Means), successfully peer-reviewed and published in an accredited SINTA 1 national journal."
+    url: "https://join.if.uinsgd.ac.id/index.php/join/article/view/1438"
+  },
+  award: {
+    title: "Best Capstone Project",
+    issuer: "Dicoding × MSIB Batch 5"
   }
 };

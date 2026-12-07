@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { curatedProjects } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
+import TechTag from './TechTag';
+import Reveal from './Reveal';
 
 const ITEMS_PER_PAGE = 4;
 
@@ -24,25 +26,25 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 border-b border-[var(--border-subtle)] relative">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         
         {/* Section Title */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
           <div className="space-y-1">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-accent font-semibold">
               Selected Work
             </h2>
-            <p className="text-xl sm:text-2xl font-bold text-[var(--text-app)] tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-[var(--text-app)] tracking-tight">
               Featured Projects & Systems
             </p>
           </div>
           <p className="text-xs text-[var(--text-muted)] font-mono">
             {curatedProjects.length} Curated Case Studies
           </p>
-        </div>
+        </Reveal>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Reveal stagger className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {displayedProjects.map((project) => (
             <div
               key={project.id}
@@ -50,7 +52,7 @@ export default function Projects() {
               className="minimal-card p-6 rounded-xl flex flex-col justify-between group cursor-pointer relative overflow-hidden"
             >
               {/* Subtle top glow on hover */}
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover:via-indigo-500/50 transition-all duration-500"></div>
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/0 to-transparent group-hover:via-accent/50 transition-all duration-500"></div>
 
               <div className="space-y-3">
                 
@@ -59,39 +61,34 @@ export default function Projects() {
                   <div className="flex items-center gap-2">
                     <span className="text-[var(--text-app)] font-medium">{project.client}</span>
                     <span>•</span>
-                    <span className="text-indigo-600 dark:text-indigo-400">{project.category}</span>
+                    <span className="text-accent">{project.category}</span>
                   </div>
                   <span>{project.year}</span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-base font-semibold text-[var(--text-app)] flex items-center justify-between gap-2 transition-colors">
+                <h3 className="text-lg font-semibold text-[var(--text-app)] flex items-center justify-between gap-2 transition-colors">
                   <span>{project.title}</span>
-                  <div className="w-6 h-6 rounded-full bg-[var(--tag-bg)] border border-[var(--border-subtle)] group-hover:bg-indigo-500/20 group-hover:text-indigo-400 flex items-center justify-center transition-all shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-[var(--tag-bg)] border border-[var(--border-subtle)] group-hover:bg-accent/15 group-hover:text-accent flex items-center justify-center transition-all shrink-0">
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </h3>
 
                 {/* Overview */}
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   {project.overview || project.description}
                 </p>
               </div>
 
               {/* Tech stack */}
               <div className="pt-4 mt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5 items-center">
-                {project.tech.map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="tag-badge text-[11px] font-mono"
-                  >
-                    {t}
-                  </span>
+                {project.tech.map((t) => (
+                  <TechTag key={t} name={t} className="text-[11px] font-mono" />
                 ))}
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Pagination Controls (Only displayed when totalPages > 1) */}
         {totalPages > 1 && (

@@ -9,17 +9,17 @@ export default function CVModal({ isOpen, onClose }) {
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-4xl h-[90vh] bg-[var(--modal-bg)] border border-[var(--border-subtle)] rounded-2xl flex flex-col overflow-hidden shadow-2xl text-[var(--text-app)]"
+        className="relative w-full max-w-4xl h-[90vh] glass-strong border border-[var(--border-subtle)] rounded-2xl flex flex-col overflow-hidden shadow-2xl text-[var(--text-app)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="px-5 py-3.5 bg-[var(--nav-bg)] border-b border-[var(--border-subtle)] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
+            <FileText className="w-4 h-4 text-accent" />
             <span className="text-xs font-semibold text-[var(--text-app)]">
               {personalInfo.name} — Curriculum Vitae (PDF)
             </span>

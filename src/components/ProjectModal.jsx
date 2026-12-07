@@ -1,16 +1,17 @@
 import React from 'react';
 import { X, ArrowUpRight } from 'lucide-react';
+import TechTag from './TechTag';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-2xl bg-[var(--modal-bg)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden shadow-2xl my-8 max-h-[90vh] flex flex-col text-[var(--text-app)]"
+        className="relative w-full max-w-2xl glass-strong border border-[var(--border-subtle)] rounded-2xl overflow-hidden shadow-2xl my-8 max-h-[90vh] flex flex-col text-[var(--text-app)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Project Image Header Preview */}
@@ -74,7 +75,7 @@ export default function ProjectModal({ project, onClose }) {
             {/* Overview */}
             {project.overview && (
               <div>
-                <h4 className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-wider mb-1.5 font-semibold">
+                <h4 className="text-xs font-mono text-accent uppercase tracking-wider mb-1.5 font-semibold">
                   Overview
                 </h4>
                 <p className="text-sm font-medium text-[var(--text-app)] leading-relaxed">
@@ -85,7 +86,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Description */}
             <div>
-              <h4 className="text-xs text-indigo-500 dark:text-indigo-400 font-mono uppercase tracking-wider mb-1.5 font-semibold">
+              <h4 className="text-xs text-accent font-mono uppercase tracking-wider mb-1.5 font-semibold">
                 Description & Impact
               </h4>
               <p className="text-sm leading-relaxed">
@@ -95,17 +96,12 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Tech Stack */}
             <div>
-              <h4 className="text-xs font-mono text-indigo-500 dark:text-indigo-400 uppercase tracking-wider mb-2 font-semibold">
+              <h4 className="text-xs font-mono text-accent uppercase tracking-wider mb-2 font-semibold">
                 Technologies & Tools
               </h4>
               <div className="flex flex-wrap gap-2">
-                {project.tech.map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="tag-badge text-xs font-mono"
-                  >
-                    {t}
-                  </span>
+                {project.tech.map((t) => (
+                  <TechTag key={t} name={t} className="text-xs font-mono" />
                 ))}
               </div>
             </div>
