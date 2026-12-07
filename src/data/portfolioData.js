@@ -68,6 +68,18 @@ export const curatedExperience = [
 // Curated top projects with overview & detailed description
 export const curatedProjects = [
   {
+    id: "foomlab",
+    title: "FOOM Lab Website",
+    client: "FOOM",
+    category: "Full Stack",
+    year: "2026",
+    image: "/images/foomlab.png",
+    overview: "Official multi-country website for FOOM Lab, marketing its product lineup and opening B2B partnership and distributor channels across international markets.",
+    description: "Built the entire website end to end, from the Next.js and Material UI frontend to the Express.js API and PostgreSQL database. The site covers the product catalog, brand story, journal, partnership and distributor inquiries, contact, and site search, with multi-language and country-specific versions. Integrated Cloudflare IP geolocation to serve the right country version to each visitor and used S3-compatible object storage for media, so the storage provider can be swapped freely. The result gives FOOM Lab its own channel to market products and B2B partnerships in multiple countries.",
+    tech: ["Next.js", "Material UI", "Express.js", "PostgreSQL", "S3", "Cloudflare"],
+    link: "https://foomlab.com/en-id"
+  },
+  {
     id: "sircle",
     title: "SirCle RVM Interactive Kiosk",
     client: "HIGO",
