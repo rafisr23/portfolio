@@ -30,8 +30,8 @@ export const personalInfo = {
 export const skills = {
   groups: [
     { name: "Programming languages", items: ["JavaScript", "TypeScript", "PHP", "SQL"] },
-    { name: "Backend", items: ["Node.js", "Bun", "Express.js", "Elysia", "Laravel", "RESTful APIs", "Payment gateways (SNAP, QRIS, e-wallet, VA, credit card)"] },
-    { name: "Frontend", items: ["React.js", "Next.js", "Angular", "Tailwind CSS", "Bootstrap", "HTML", "CSS"] },
+    { name: "Backend", items: ["Node.js", "Bun", "Express.js", "Elysia", "Laravel", "RESTful APIs", "Payment gateways"] },
+    { name: "Frontend", items: ["React.js", "Next.js", "Angular", "Tailwind CSS", "Bootstrap"] },
     { name: "Databases & caching", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Valkey (Redis-compatible)"] },
     { name: "DevOps, tools & practices", items: ["Linux", "Docker", "Nginx", "PM2", "Jenkins (CI/CD)", "Git", "Postman", "Agile/Scrum"] }
   ],
@@ -84,16 +84,17 @@ export const curatedExperience = [
 
 // Curated top projects with overview & detailed description.
 // The first project is shown as the wide featured card. `wide: true` = the screenshot is a wide crop,
-// so the details modal gives it a wider frame.
+// so the details modal gives it a wider frame. `gallery` names a folder in design-assets/projects/
+// whose UI screens are shown in the details modal (run `npm run galleries` after adding screenshots).
 export const curatedProjects = [
   {
     id: "sircle",
-    wide: true,
+    gallery: "rvm",
     title: "SirCle RVM Interactive Kiosk",
     client: "HIGO",
     category: "Full Stack",
     year: "2026",
-    image: "/images/sircle.png",
+    image: "/images/projects/rvm/step-1.webp",
     overview: "Interactive web application powering the SirCle Reverse Vending Machine (RVM), enabling users to interact with the machine, learn about accepted recyclable packaging, and complete waste-to-reward transactions.",
     description: "Developed a kiosk-based web application that serves as the primary user interface for RVM machines. The application provides information on accepted packaging, machine usage instructions, promotional content, and a seamless flow for submitting recyclable waste and claiming reward points. Integrated with backend APIs and databases to process transactions and synchronize user and recycling data.",
     tech: ["Next.js", "SQLite", "MongoDB"],
@@ -101,6 +102,7 @@ export const curatedProjects = [
   },
   {
     id: "rvm-dashboard",
+    gallery: "rvmdb",
     wide: true,
     title: "RVM HIGO Monitoring & Analytics Dashboard",
     client: "HIGO",

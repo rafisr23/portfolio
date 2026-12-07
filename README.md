@@ -22,6 +22,20 @@ Semua konten ada di `src/data/portfolioData.js`. Sumber kebenarannya adalah CV d
 - `curatedProjects`: proyek dan screenshot di `public/images/`. Proyek pertama tampil sebagai kartu unggulan yang lebar; sisanya grid 2 kolom. Beri `wide: true` untuk screenshot yang sangat lebar supaya bingkainya di modal detail ikut melebar.
 - `educationAndLeadership`: pendidikan, organisasi, dan publikasi riset.
 
+## Screenshot UI proyek (gallery)
+
+Proyek bisa punya gallery screenshot UI yang tampil di modal detail, lengkap dengan viewer layar penuh.
+
+1. Taruh screenshot asli di `design-assets/projects/<nama-gallery>/`. Nama file menentukan urutan dan label:
+   - `(1).png`, `(1.1).png`, `(2).png`: langkah dalam alur (badge menampilkan nomor langkah).
+   - `1-overview.png`, `2-bin-capacity.png`: layar bernama (label "Overview", "Bin capacity"), diurutkan menurut angka di depannya.
+2. Jalankan `npm run galleries`. Script `scripts/build-galleries.mjs` mengubahnya menjadi WebP di `public/images/projects/<nama-gallery>/` dan menulis `src/data/galleries.json`.
+   - Kalau semua screenshot berasio sama (misalnya UI kiosk), gallery memakai grid seragam.
+   - Kalau rasionya campur (misalnya halaman dashboard), gallery memakai masonry tanpa crop, dan viewer menampilkan gambar selebar layar yang bisa di-scroll supaya teksnya terbaca.
+3. Di `curatedProjects`, tambahkan `gallery: "<nama-gallery>"` pada proyeknya.
+
+Folder `design-assets/` berada di luar `public/`, jadi file aslinya tidak ikut ter-deploy.
+
 ## Tema
 
 Default-nya light. Pilihan dark disimpan di `localStorage` dan diterapkan oleh script kecil di `index.html` sebelum halaman dirender, supaya tidak ada kedipan.

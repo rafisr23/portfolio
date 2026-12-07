@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Images } from 'lucide-react';
 import Section from './Section';
-import ProjectModal from './ProjectModal';
+import ProjectModal, { getGallery } from './ProjectModal';
 import ScreenshotFrame from './ScreenshotFrame';
 import { Chip } from './ui';
 import { curatedProjects } from '../data/portfolioData';
@@ -10,6 +10,8 @@ import { curatedProjects } from '../data/portfolioData';
 // The "View details" button is stretched over the whole card, so the card is one click target
 // while keyboard users still land on a real button.
 function ProjectCard({ project, featured, delay, onOpen }) {
+  const screenCount = getGallery(project)?.screens.length ?? 0;
+
   return (
     <article
       className={`glass group relative flex flex-col rounded-[1.25rem] p-3 transition-colors duration-300 hover:border-accent sm:p-4 ${
@@ -18,7 +20,15 @@ function ProjectCard({ project, featured, delay, onOpen }) {
       data-reveal
       style={{ '--delay': `${delay}ms` }}
     >
-      <ScreenshotFrame src={project.image} alt="" inset="md" radius="rounded-xl" />
+      <div className="relative">
+        <ScreenshotFrame src={project.image} alt="" inset="md" radius="rounded-xl" />
+        {screenCount > 0 && (
+          <span className="glass pointer-events-none absolute left-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
+            <Images className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            {screenCount} screens
+          </span>
+        )}
+      </div>
 
       <div className={`flex flex-1 flex-col px-2 pb-2 pt-6 sm:px-3 ${featured ? 'lg:py-4 lg:pr-6' : ''}`}>
         <p className="text-sm text-muted">
