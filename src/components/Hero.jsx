@@ -3,7 +3,6 @@ import {
   FileText, 
   Mail, 
   MapPin, 
-  Code2, 
   Briefcase 
 } from 'lucide-react';
 import { Linkedin, Instagram } from './Icons';
@@ -20,11 +19,7 @@ export default function Hero({ onOpenCV }) {
         <Reveal stagger className="max-w-4xl space-y-6">
           
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] text-xs font-mono shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-sage opacity-60"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-sage"></span>
-            </span>
+          <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-[var(--card-bg)] backdrop-blur-md border border-[var(--border-subtle)] text-xs font-mono shadow-sm">
             <span className="font-medium text-[var(--text-app)]">{personalInfo.status}</span>
           </div>
 
@@ -34,24 +29,26 @@ export default function Hero({ onOpenCV }) {
               {personalInfo.name}
             </h1>
             <p className="text-lg sm:text-2xl font-normal text-[var(--text-muted)]">
-              <span className="bg-gradient-to-r from-brand-teal to-brand-navy dark:to-brand-sage bg-clip-text text-transparent font-semibold">Full Stack Developer</span> with 2+ years of experience building high-throughput systems and modern web apps.
+              <span className="bg-gradient-to-r from-brand-teal to-brand-navy dark:to-brand-sage bg-clip-text text-transparent font-semibold">{personalInfo.title}</span> with {personalInfo.experienceYears} years of experience building high-throughput systems and modern web apps.
             </p>
           </div>
 
           {/* Description */}
           <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
-            Specialized in crafting performant backend architectures and interactive web apps using <span className="text-[var(--text-app)] font-medium border-b-2 border-sky-400/60 pb-0.5">React</span>, <span className="text-[var(--text-app)] font-medium border-b-2 border-sky-400/60 pb-0.5">Next.js</span>, <span className="text-[var(--text-app)] font-medium border-b-2 border-brand-sage/70 pb-0.5">Express.js</span>, <span className="text-[var(--text-app)] font-medium border-b-2 border-brand-sage/70 pb-0.5">Laravel</span>, and <span className="text-[var(--text-app)] font-medium border-b-2 border-rose-400/60 pb-0.5">PostgreSQL</span>. Experienced in programmatic ad engines, enterprise hospital systems, and scalable APIs.
+            I build backend APIs and interactive web apps with{' '}
+            <span className="text-[var(--text-app)] font-medium border-b-2 border-rose-400/60 pb-0.5">TypeScript</span>,{' '}
+            <span className="text-[var(--text-app)] font-medium border-b-2 border-brand-sage/70 pb-0.5">Express.js</span>,{' '}
+            <span className="text-[var(--text-app)] font-medium border-b-2 border-sky-400/60 pb-0.5">Next.js</span>,{' '}
+            <span className="text-[var(--text-app)] font-medium border-b-2 border-sky-400/60 pb-0.5">React</span>, and{' '}
+            <span className="text-[var(--text-app)] font-medium border-b-2 border-brand-sage/70 pb-0.5">Laravel</span>.
+            My projects include a Wi-Fi portal serving 800K+ monthly sessions, payment integrations for Wi-Fi vouchers, and hospital software that turns medical records into submission-ready insurance claims.
           </p>
 
           {/* Focus Pills with subtle color accents */}
           <div className="flex flex-wrap gap-2.5 pt-1 text-xs text-[var(--text-app)]">
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/25 backdrop-blur-md">
               <Briefcase className="w-3.5 h-3.5 text-accent" />
-              <span>2+ Years Experience</span>
-            </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-teal/10 border border-brand-teal/30 backdrop-blur-md">
-              <Code2 className="w-3.5 h-3.5 text-brand-teal" />
-              <span>React, Next.js, Express.js & Laravel</span>
+              <span>{personalInfo.experienceYears} Years of Experience</span>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 backdrop-blur-md">
               <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />

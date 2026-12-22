@@ -28,7 +28,7 @@ export default function CVModal({ isOpen, onClose }) {
           <div className="flex items-center gap-2">
             <a
               href={cvPdfUrl}
-              download="Abdur_Rafi_CV.pdf"
+              download="Abdur_Rafi_Syach_Ridwan_CV.pdf"
               className="btn-primary px-3 py-1.5 rounded-md text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />

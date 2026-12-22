@@ -25,8 +25,8 @@ export default function Contact() {
           <p className="text-2xl sm:text-3xl font-bold text-[var(--text-app)] tracking-tight">
             Get in Touch
           </p>
-          <p className="text-sm text-[var(--text-muted)] max-w-xl leading-relaxed">
-            I am always open to discussing new opportunities, full-stack engineering roles, or technical collaborations. Feel free to reach out via Email or LinkedIn.
+          <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+            I'm open to full stack, backend, and software engineering roles. Reach out by email or LinkedIn.
           </p>
         </Reveal>
 

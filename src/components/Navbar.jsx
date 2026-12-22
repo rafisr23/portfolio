@@ -2,6 +2,72 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, FileText, Sun, Moon } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
+const brandPhrases = [
+  personalInfo.name,
+  personalInfo.title,
+  'Software Engineer',
+  'A Human Being',
+];
+
+function TypewriterBrand() {
+  const [text, setText] = useState('');
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+
+    function start() {
+      clearTimeout(timer);
+      if (motion.matches) {
+        setText(personalInfo.name);
+        return;
+      }
+
+      let index = 0;
+      let length = 0;
+      let deleting = false;
+
+      function tick() {
+        const phrase = brandPhrases[index];
+        length += deleting ? -1 : 1;
+        setText(phrase.slice(0, length));
+
+        let delay = deleting ? 42 : 85;
+        if (length === phrase.length) {
+          deleting = true;
+          delay = 2000;
+        } else if (length === 0) {
+          deleting = false;
+          index = (index + 1) % brandPhrases.length;
+          delay = 300;
+        }
+        timer = setTimeout(tick, delay);
+      }
+
+      tick();
+    }
+
+    start();
+    motion.addEventListener('change', start);
+    return () => {
+      clearTimeout(timer);
+      motion.removeEventListener('change', start);
+    };
+  }, []);
+
+  return (
+    <span aria-hidden="true" className="inline-grid whitespace-nowrap font-mono text-[clamp(11px,3.4vw,16px)] font-bold text-[var(--text-app)]">
+      {/* Reserve the widest label so typing never shifts the menu. */}
+      {brandPhrases.map((phrase) => (
+        <span key={phrase} className="invisible col-start-1 row-start-1 pr-1">{phrase}</span>
+      ))}
+      <span className="col-start-1 row-start-1">
+        {text}<span className="ml-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-accent animate-pulse motion-reduce:hidden" />
+      </span>
+    </span>
+  );
+}
+
 export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,16 +97,16 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
           : 'bg-transparent'
       } ${isScrolled ? 'py-3.5' : 'py-5'}`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-3 min-[375px]:px-5 sm:px-8 flex items-center justify-between">
         
         {/* Brand */}
-        <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight hover:opacity-80 transition-opacity">
+        <a href="#top" aria-label={personalInfo.name} className="flex items-center gap-1.5 sm:gap-2.5 font-semibold tracking-tight hover:opacity-80 transition-opacity">
           <span className="w-2 h-2 rounded-full bg-brand-sage inline-block"></span>
-          <span className="text-sm font-medium text-[var(--text-app)]">{personalInfo.name}</span>
+          <TypewriterBrand />
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -53,7 +119,7 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
         </nav>
 
         {/* CTA & Theme Switcher */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Theme Toggle Button */}
           <button
             onClick={onToggleTheme}
@@ -85,7 +151,7 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
         </div>
 
         {/* Mobile Menu & Theme Trigger */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-1 min-[375px]:gap-2">
           <button
             onClick={onToggleTheme}
             className="p-1.5 rounded-lg btn-secondary text-xs flex items-center justify-center"
@@ -119,7 +185,7 @@ export default function Navbar({ onOpenCV, theme, onToggleTheme }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[var(--nav-bg)] border-t border-[var(--border-subtle)] mt-3 px-6 py-5 space-y-3">
+        <div className="lg:hidden bg-[var(--nav-bg)] border-t border-[var(--border-subtle)] mt-3 px-6 py-5 space-y-3">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <a

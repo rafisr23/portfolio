@@ -46,7 +46,7 @@ export default function Experience({ onOpenCV }) {
                   </span>
                 </div>
                 <div
-                  className={`text-xs font-mono px-2.5 py-1 rounded-md border self-start sm:self-auto ${
+                  className={`text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 self-start sm:self-auto ${
                     isCurrent
                       ? 'text-accent bg-accent/10 border-accent/25'
                       : 'text-[var(--text-app)] bg-[var(--tag-bg)] border-[var(--border-subtle)]'
@@ -57,7 +57,7 @@ export default function Experience({ onOpenCV }) {
               </div>
 
               {/* Summary */}
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-3xl">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-4xl">
                 {exp.summary}
               </p>
 
@@ -74,13 +74,13 @@ export default function Experience({ onOpenCV }) {
 
         {/* Minimal CTA Callout */}
         <Reveal className="mt-6 p-4 rounded-xl minimal-card flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-app)]">
-          <span className="text-[var(--text-muted)]">Looking for detailed achievements, metrics, or previous freelance engagements?</span>
+          <span className="text-[var(--text-muted)]">View my experience, education, and skills in a one-page CV.</span>
           <button
             onClick={onOpenCV}
             className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5 text-accent" />
-            <span>Open PDF Resume</span>
+            <span>View CV (PDF)</span>
           </button>
         </Reveal>
 

@@ -76,7 +76,7 @@ export default function Education() {
                 {education.institution}
               </h4>
               <p className="text-xs text-[var(--text-muted)]">
-                {education.degree} • Class of 2024
+                {education.degree} · {education.period}
               </p>
               <span className="inline-block text-[11px] font-medium font-semibold">
                 {education.honor}
@@ -112,6 +112,9 @@ export default function Education() {
               </h4>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 {leadership.org} ({leadership.period})
+              </p>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                {leadership.note}
               </p>
             </div>
 

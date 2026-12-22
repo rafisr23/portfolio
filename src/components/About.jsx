@@ -19,10 +19,10 @@ export default function About() {
         {/* Narrative */}
         <Reveal stagger className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
           <p>
-            I'm a full stack developer based in Jakarta, currently at <strong className="text-[var(--text-app)] font-semibold">HIGO</strong>. I like owning a feature end to end, from talking to the people who need it to keeping it running in production, and I'm comfortable being the only engineer on a project when that's what it takes.
+            I like finding the extra steps people go through every day and building software that makes those steps unnecessary. At <strong className="text-[var(--text-app)] font-semibold">HIGO</strong> in Jakarta, I help maintain a Wi-Fi portal that handles 800K+ sessions a month. After buying a voucher, customers used to disconnect, reconnect, and enter a code. I built a shortcut that lets them get online with one click from the confirmation page or email.
           </p>
           <p>
-            Over the past two years I've worked in <strong className="text-[var(--text-app)] font-semibold">ad-tech and healthcare</strong>. At HIGO I look after a Wi-Fi captive portal with up to a million monthly sessions, integrate payment gateways, and build offline-first apps for recycling machines. Before that, as the sole developer at a cardiac hospital, I worked closely with staff to turn their daily paperwork into tools, like cutting BPJS claim preparation from days to overnight.
+            At <strong className="text-[var(--text-app)] font-semibold">Paramarta Cardiovascular Hospital</strong>, I worked with staff to simplify how they prepared 150–250 BPJS claims each day. I built a tool that combined medical records and prescriptions into one PDF per claim, cutting turnaround from 2–3 days to the same day or the next. Staff feedback also led me to build a repeat-prescription feature that let returning patients skip registration and cut the time from arrival to medication pickup by 60%.
           </p>
         </Reveal>
 

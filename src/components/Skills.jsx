@@ -3,10 +3,11 @@ import TechTag from './TechTag';
 import Reveal from './Reveal';
 
 const categoryDotColor = {
-  Languages: 'bg-amber-500 dark:bg-amber-400',
+  'Programming Languages': 'bg-amber-500 dark:bg-amber-400',
+  'Spoken Languages': 'bg-indigo-500',
   Backend: 'bg-brand-sage',
   Frontend: 'bg-sky-500 dark:bg-sky-400',
-  Database: 'bg-rose-500 dark:bg-rose-400',
+  'Databases & Caching': 'bg-rose-500 dark:bg-rose-400',
   'DevOps & Tools': 'bg-brand-teal',
 };
 
@@ -31,7 +32,7 @@ export default function Skills() {
             {skills.hardSkills.map((group) => (
               <div
                 key={group.category}
-                className="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-2 sm:gap-4 items-start py-3 first:pt-0 last:pb-0"
+                className="grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-2 sm:gap-4 items-start py-3 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2 sm:pt-1.5">
                   <span
